@@ -406,7 +406,7 @@ def main() -> None:
             # 1. Proposer Turn
             proposer_msg = build_turn_payload(store, log_path, role="proposer")
             p_text, p_exec, p_tokens = run_agent_turn(
-                client, model_id, proposer_prompt, proposer_msg, store, temperature=0.2
+                client, model_id, proposer_prompt, proposer_msg, store, temperature=0.7
             )
             append_log(
                 log_path,
