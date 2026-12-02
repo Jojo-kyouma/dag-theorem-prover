@@ -1,5 +1,5 @@
 [project]
-name = "proof-pyramid"
+name = "dag-theorem-prover"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -9,7 +9,7 @@ dependencies = [
 ]
 
 [project.scripts]
-proof-pyramid = "proof_pyramid:main"
+dag-theorem-prover = "dag_theorem_prover:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
