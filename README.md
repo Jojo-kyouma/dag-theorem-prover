@@ -16,7 +16,7 @@ An automated mathematical theorem prover backed by SQLite and structured as a **
 ## Usage
 
 ```bash
-uv run run_prover.py --steps 5 --project PNP
+uv run run_prover.py
 ```
 
 ### CLI Options
