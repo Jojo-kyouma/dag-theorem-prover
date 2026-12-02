@@ -325,6 +325,7 @@ def parse_args() -> argparse.Namespace:
         help="Project/run name used for default DB and log filenames when not explicitly overridden",
     )
     parser.add_argument("--model", type=str, default=None, help="Gemini model ID override")
+    parser.add_argument("--seed-only", action="store_true", help="Seed the database and exit without calling API")
     parser.add_argument("--inspect", action="store_true", help="Inspect DAG state & validation and exit")
     parser.add_argument("--no-critic", action="store_true", help="Skip the critic/verifier turn each step")
     parser.add_argument(
@@ -375,6 +376,10 @@ def main() -> None:
 
     try:
         ensure_root_node(store, problem_text)
+
+        if args.seed_only or args.inspect:
+            print_inspection(store)
+            return
 
         proposer_prompt = (BASE_DIR / "prompt.txt").read_text(encoding="utf-8")
         critic_path = BASE_DIR / "critic_prompt.txt"
