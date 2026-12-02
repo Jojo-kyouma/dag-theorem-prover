@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# uv / packaging caches
+.uv/
+
+# SQLite & local logs / state
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+*.jsonl
+log_*.txt
+log_*.md
+proof_dag_*.db
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Other
+depr/

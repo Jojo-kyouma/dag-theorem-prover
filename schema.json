@@ -1,0 +1,45 @@
+{
+  "description": "Proof Pyramid SQLite DAG schema reference (see prover_store.py for enforcement).",
+  "tables": {
+    "nodes": {
+      "columns": {
+        "id": "TEXT PRIMARY KEY (e.g. 'n_0001')",
+        "kind": "theorem | lemma | proposition | subgoal | strategy | definition | axiom | known_theorem",
+        "level": "INTEGER (0 = axioms/definitions at base, 1..9 = intermediate, 10 = apex theorem)",
+        "status": "open | proven | assumed | pruned | blocked",
+        "verification_level": "unverified | axiom | llm_reviewed | symbolic_checked | formal_verified",
+        "statement": "TEXT NOT NULL",
+        "summary": "TEXT",
+        "proof_or_notes": "TEXT",
+        "prune_reason": "TEXT",
+        "created_at": "ISO-8601 UTC timestamp",
+        "updated_at": "ISO-8601 UTC timestamp"
+      }
+    },
+    "edges": {
+      "columns": {
+        "from_id": "TEXT (parent node ID)",
+        "to_id": "TEXT (child/dependency node ID)",
+        "role": "requires | alternative | supports | barrier_for",
+        "created_at": "ISO-8601 UTC timestamp"
+      }
+    },
+    "reviews": {
+      "columns": {
+        "id": "INTEGER PRIMARY KEY AUTOINCREMENT",
+        "node_id": "TEXT",
+        "reviewer": "TEXT (e.g. 'critic', 'human', 'lean4')",
+        "verdict": "approve | needs_work | reject | barrier_violation",
+        "comments": "TEXT",
+        "created_at": "ISO-8601 UTC timestamp"
+      }
+    },
+    "pyramid_meta": {
+      "columns": {
+        "key": "TEXT PRIMARY KEY (e.g. 'rolling_summary', 'last_summary_at')",
+        "value": "TEXT NOT NULL",
+        "updated_at": "ISO-8601 UTC timestamp"
+      }
+    }
+  }
+}
