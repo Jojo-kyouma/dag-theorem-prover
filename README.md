@@ -3,7 +3,7 @@
 An automated mathematical theorem prover structured as a **proof pyramid DAG**—with the target theorem at the apex (`n_0001`), axioms at the base, and lemmas, subgoals, and propositions in between. Driven by an iterative proposer/critic loop in `run_prover.py`.
 
 
-Logging is a core strength of this prover—every run records detailed step activity, so it is strongly advised to read `log.md`. It includes mathematical formatting for the proof attempts, making steps, lemmas, and subgoals easy to follow and read.
+Logging is a feature of this prover—every run records detailed step activity, so it is strongly advised to read `log.md`. It includes mathematical formatting for the proof attempts, making steps, lemmas, and subgoals easy to follow and read.
 
 As automated systems explore ever deeper mathematical territory, the human challenge shifts from generating proofs to comprehending them—making `log.md` a human window into the cosmos of mathematics.
 
