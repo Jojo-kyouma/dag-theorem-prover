@@ -24,8 +24,10 @@ DAG & Interface Rules:
 - Allowed `status`: `"open"`, `"proven"`, `"assumed"`, `"pruned"`, `"blocked"`.
 - Allowed `role` / `edge_role`: `"requires"`, `"alternative"`, `"barrier_for"`.
 - Available `store` methods:
+- Available `store` methods:
   - `store.next_node_id(prefix="n_")` -> next unused ID string (e.g. `"n_0006"`)
   - `store.insert_node(node_id, kind, statement, level=0, status="open", summary="", proof_or_notes="", depends_on_ids=None, verification_level="unverified", edge_role="requires")`
+    where `statement` states the exact mathematical claim/definition, `summary` is a brief label for DAG overviews, and `proof_or_notes` stores the concrete math, assumptions, or proof/reduction steps in the DAG.
   - `store.add_edge(from_id, to_id, role="requires")`
   - `store.remove_edge(from_id, to_id, role="requires")`
   - `store.update_node_status(node_id, status, prune_reason=None, proof_or_notes=None, verification_level=None)`
@@ -40,4 +42,4 @@ DAG & Interface Rules:
 
 Response Format:
 - Before the code block, state briefly: (a) target node and single next step, (b) status tag (`[CONJECTURED-SUBGOAL]`, `[RETRIEVED-LEMMA]`, `[CANDIDATE-PROOF]`, `[ASSUMED/GIVEN]`) and dependency IDs/roles, and (c) the mathematical reduction or proof idea.
-- Immediately after the code block, if and only if this turn sets or updates a non-empty `proof_or_notes` (via `insert_node` or `update_node_status`), include `### Formatted Proof / Notes` with a clean, human-readable version using `$...$` for inline math, `$$...$$` for display math, numbered steps, and backticked node IDs (e.g. `` `n_0004` ``). Omit `### Formatted Proof / Notes` if no non-empty `proof_or_notes` was written.
+- Immediately after the code block, if and only if this turn sets or updates a non-empty `proof_or_notes` (via `insert_node` or `update_node_status`), include `### Formatted Proof / Notes` rendering that same mathematical content cleanly for human reading using `$...$` for inline math, `$$...$$` for display math, numbered steps, and backticked node IDs (e.g. `` `n_0004` ``). Omit `### Formatted Proof / Notes` if no non-empty `proof_or_notes` was written.
