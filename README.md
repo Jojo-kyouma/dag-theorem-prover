@@ -1,7 +1,6 @@
 # Proof Pyramid DAG Theorem Prover
 
-An automated mathematical theorem prover structured as a **proof pyramid DAG**—with the target theorem at the apex (`n_0001`), axioms at the base, and lemmas, subgoals, and propositions in between. Uses a closed-loop agentic proposer/critic workflow in `run_prover.py`.
-
+An automated mathematical theorem prover structured as a **proof pyramid DAG**—with the target theorem at the apex (`n_0001`), axioms at the base, and lemmas, subgoals, and propositions in between. Uses a closed-loop agentic proposer/critic workflow in `run_prover.py`, persisting state in a SQLite database.
 
 Logging is a feature of this prover—every run records detailed step activity, so it is strongly advised to read `log.md`. It includes mathematical formatting for the proof attempts, making steps, lemmas, and subgoals easy to follow and read.
 
