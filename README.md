@@ -21,7 +21,7 @@ As automated systems explore ever deeper mathematical territory, the human chall
 ## Usage
 
 ```bash
-uv run run_prover.py
+uv run run_prover.py --steps 5 --project MY_CRAZY_COSMOS_PROJECT_INIT
 ```
 
 ### CLI Options
