@@ -2,14 +2,46 @@ import argparse
 import json
 import os
 import re
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from collections import deque
 
 from google import genai
 from google.genai import types
 
 from prover_store import ProofPyramidStore, load_api_key
+
+class RateLimiter:
+    """Enforces a maximum number of requests per 60-second window."""
+
+    def __init__(self, rpm: int | None) -> None:
+        self.rpm = rpm if (rpm and rpm > 0) else None
+        self._timestamps: deque[float] = deque()
+
+    def acquire(self) -> None:
+        if not self.rpm:
+            return
+
+        window = 60.0
+        now = time.monotonic()
+
+        # Drop timestamps older than 60 seconds
+        while self._timestamps and now - self._timestamps[0] >= window:
+            self._timestamps.popleft()
+
+        if len(self._timestamps) >= self.rpm:
+            sleep_for = window - (now - self._timestamps[0]) + 0.05
+            if sleep_for > 0:
+                time.sleep(sleep_for)
+
+        # Refresh after any sleep so timestamps stay accurate
+        now = time.monotonic()
+        while self._timestamps and now - self._timestamps[0] >= window:
+            self._timestamps.popleft()
+
+        self._timestamps.append(now)
 
 BASE_DIR = Path(__file__).parent
 LOG_PATH = BASE_DIR / "log.txt"
@@ -352,6 +384,10 @@ def ensure_root_node(store: ProofPyramidStore, problem_text: str) -> None:
 
 
 def main() -> None:
+    rpm_raw = load_env_setting(BASE_DIR / ".env", "GEMINI_RPM", "15")
+    rpm = int(rpm_raw) if str(rpm_raw).strip() else 15
+    rate_limiter = RateLimiter(rpm)
+
     args = parse_args()
 
     project = args.project
@@ -405,6 +441,7 @@ def main() -> None:
 
             # 1. Proposer Turn
             proposer_msg = build_turn_payload(store, log_path, role="proposer")
+            rate_limiter.acquire()
             p_text, p_exec, p_tokens = run_agent_turn(
                 client, model_id, proposer_prompt, proposer_msg, store, temperature=0.55
             )
@@ -431,6 +468,7 @@ def main() -> None:
                     f"Proposer just ran with result: {json.dumps(p_exec)}\n"
                     f"Proposer summary:\n{p_text[:1500]}"
                 )
+                rate_limiter.acquire()
                 critic_msg = build_turn_payload(
                     store, log_path, role="critic", extra_context=critic_context
                 )
@@ -456,6 +494,7 @@ def main() -> None:
 
             # 3. Recursive Strategic Summary Update
             if args.summary_every > 0 and step % args.summary_every == 0:
+                rate_limiter.acquire()
                 summary_text, s_tokens, updated = update_rolling_summary(
                     client, model_id, store
                 )
