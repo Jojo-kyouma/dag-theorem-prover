@@ -46,7 +46,7 @@ class RateLimiter:
 BASE_DIR = Path(__file__).parent
 LOG_PATH = BASE_DIR / "log.txt"
 MD_LOG_PATH = BASE_DIR / "log.md"
-DEFAULT_MODEL_ID = "gemini-3.5-flash-lite"
+DEFAULT_MODEL_ID = "gemini-4-neon"
 
 
 def load_env_setting(env_path: Path, var_name: str, default: str) -> str:
@@ -443,7 +443,7 @@ def main() -> None:
             proposer_msg = build_turn_payload(store, log_path, role="proposer")
             rate_limiter.acquire()
             p_text, p_exec, p_tokens = run_agent_turn(
-                client, model_id, proposer_prompt, proposer_msg, store, temperature=0.55
+                client, model_id, proposer_prompt, proposer_msg, store, temperature=0.7
             )
             append_log(
                 log_path,
